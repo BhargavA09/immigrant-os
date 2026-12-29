@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immigrant OS — Canada, Decoded | Bhargav Patel</title>
+<meta name="description" content="An interactive operating system for decoding Canada: system flaws, probability, restaurant systems and Gujarati home logic — built by Bhargav Patel.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#07111f;color:#eaf2ff}
+a{color:#7dd3fc}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}
+.hero{padding:42px;border:1px solid #1e3a5f;border-radius:28px;background:radial-gradient(800px 400px at 20% 0,#123a6b,transparent),linear-gradient(135deg,#0b1d33,#07111f)}
+.badge{display:inline-block;padding:6px 12px;border:1px solid #38bdf8;border-radius:999px;color:#bae6fd;font-size:13px}
+h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:18px 0}h1 span{color:#fbbf24}.sub{font-size:19px;color:#cbd5e1;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
+.card{background:#0b1d33;border:1px solid #1e3a5f;border-radius:20px;padding:20px}.card b{font-size:28px;color:#fbbf24}
+button,input,select{font:inherit}button{background:#f59e0b;color:#111;border:0;padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:#eaf2ff;border:1px solid #38bdf8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 12px}.tabs button[aria-selected=true]{background:#38bdf8}
+.panel{display:none;background:#0b1d33;border:1px solid #1e3a5f;border-radius:24px;padding:24px}.panel.on{display:block}
+.flaw{cursor:pointer}.flaw:hover{border-color:#f59e0b}.tag{font-size:12px;color:#93c5fd;text-transform:uppercase;letter-spacing:.08em}
+input[type=range]{width:100%}label{display:block;margin:14px 0 6px;color:#cbd5e1}
+canvas{width:100%;height:260px;background:#07111f;border-radius:16px}
+.small{color:#94a3b8;font-size:14px}.live{color:#86efac}.stale{color:#fca5a5}
+.menu{font-size:22px;line-height:1.6}.route{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:18px}
+.pill{padding:8px 12px;border-radius:999px;background:#123a6b}.arrow{color:#fbbf24}
+footer{color:#94a3b8;margin-top:28px}
+</style></head><body><main class="wrap">
+<section class="hero"><span class="badge">🇮🇳 → 🇨🇦 Immigrant OS v1.0</span>
+<h1>Canada,<br><span>Decoded.</span></h1>
+<p class="sub">I immigrated here, learned the tech — and the flaws in the system. So I built an operating system for it: job hunt probability, restaurant systems, live Canada data, and Gujarati home logic. By <b>Bhargav Patel</b>, full-stack engineer.</p>
+<p><a href="https://bharg-patel.vercel.app/">Portfolio</a> · <a href="https://github.com/BhargavA09">GitHub</a> · <a href="https://www.linkedin.com/in/bhrgavpatel">LinkedIn</a></p>
+<div class="route"><span class="pill">Vadodara</span><span class="arrow">→</span><span class="pill">Windsor M.Eng ’23</span><span class="arrow">→</span><span class="pill">Leamington</span><span class="arrow">→</span><span class="pill">Anywhere in Canada</span></div>
+</section>
+
+<div class="grid">
+<div class="card"><div class="tag">Live · Frankfurter (free, no key)</div><b id="fx">…</b><p class="small" id="fxNote">CAD → INR loading…</p></div>
+<div class="card"><div class="tag">Live · Open-Meteo (free, no key)</div><b id="wx">…</b><p class="small" id="wxNote">Leamington weather loading…</p></div>
+<div class="card"><div class="tag">Proof, not claims</div><b>3+ yrs</b><p class="small">React · TypeScript · Node.js · .NET/C# · Python · SQL</p></div>
+<div class="card"><div class="tag">Status</div><b>PR · Canada-wide</b><p class="small">Available immediately · remote / hybrid / on-site · relocate</p></div>
+</div>
+
+<nav class="tabs" aria-label="Immigrant OS modules">
+<button data-tab="flaws" aria-selected="true">🗺️ System Flaws Map</button>
+<button data-tab="prob" aria-selected="false">🎲 Job-Hunt Probability</button>
+<button data-tab="ops" aria-selected="false">🍔 Restaurant OS</button>
+<button data-tab="home" aria-selected="false">🥘 Gujarati Home Kernel</button>
+</nav>
+
+<section id="flaws" class="panel on"><h2>System Flaws Map</h2>
+<p class="small">Click a flaw. Each one is a real friction an immigrant engineer hits — and the system I built around it. Opinion / lived experience, not official data.</p>
+<div class="grid" id="flawGrid"></div><div class="card" id="flawDetail">Pick a flaw above ↑</div></section>
+
+<section id="prob" class="panel"><h2>Job-Hunt Probability Engine</h2>
+<p class="small">Simulation only — seeded Monte Carlo in your browser. Not a prediction, not financial advice.</p>
+<label>Applications <span id="appsV">200</span></label><input id="apps" type="range" min="10" max="500" value="200">
+<label>Reply rate % <span id="rateV">2</span></label><input id="rate" type="range" min="1" max="20" value="2">
+<p><button id="run">Run 2,000 simulations</button></p><canvas id="chart" width="1000" height="260"></canvas>
+<p id="probOut" class="menu"></p></section>
+
+<section id="ops" class="panel"><h2>Restaurant OS — systems thinking, learned on the floor</h2>
+<div class="grid">
+<div class="card"><b>Inventory</b><p>Forecast → order → waste loop. Same shape as cache invalidation: stale stock is a bug you can eat.</p></div>
+<div class="card"><b>Kitchen queue</b><p>Orders are jobs, stations are workers, rush hour is a traffic spike. Bottleneck first, always.</p></div>
+<div class="card"><b>POS uptime</b><p>When the till dies, revenue dies. Observability and fallbacks are not “nice to have”.</p></div>
+<div class="card"><b>People scheduling</b><p>Constraint satisfaction with humans: availability, fairness, fatigue. Harder than any LeetCode.</p></div>
+</div><p class="small">Department Manager (IT Systems &amp; Operations), Bulls Market Inc — title/duties as on résumé.</p></section>
+
+<section id="home" class="panel"><h2>Gujarati Home Kernel</h2>
+<p>Vegetarian menu generator for 3 — the Sunday system, productised.</p>
+<p><button id="menuBtn">Generate tonight’s menu</button></p><p class="menu" id="menuOut">Press generate 🥘</p>
+<p class="small">Home logic, not nutrition advice.</p></section>
+
+<footer>Built zero-dependency in one HTML file. Live data: Frankfurter + Open-Meteo free APIs with source/timestamp; if a fetch fails it says so — no fake “live” data. Simulation ≠ prediction.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// Live free data, honest labelling
+async function live(){
+ try{const r=await fetch('https://api.frankfurter.dev/v1/latest?base=CAD&symbols=INR');const d=await r.json();
+  $('fx').textContent='₹'+d.rates.INR.toFixed(2);$('fxNote').innerHTML='<span class="live">● Live</span> 1 CAD · '+d.date+' · api.frankfurter.app';}
+ catch(e){$('fx').textContent='—';$('fxNote').innerHTML='<span class="stale">● Unavailable</span> fetch failed, no fake rate shown.'}
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=42.05&longitude=-82.60&current=temperature_2m,wind_speed_10m');const d=await r.json();
+  $('wx').textContent=d.current.temperature_2m+'°C';$('wxNote').innerHTML='<span class="live">● Live</span> Leamington · wind '+d.current.wind_speed_10m+' km/h · '+d.current.time+' · open-meteo.com';}
+ catch(e){$('wx').textContent='—';$('wxNote').innerHTML='<span class="stale">● Unavailable</span> fetch failed, no fake weather shown.'}
+}live();
+// Tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+ b.setAttribute('aria-selected','true');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$(b.dataset.tab).classList.add('on');});
+// Flaws
+const FLAWS=[
+['ATS black hole','200+ applications, ~1% cold reply.','Tailor every résumé to the posting, skills according to match, warm touch within 24h.'],
+['“Canadian experience”','Skills travel, labels don’t.','Proof over claims: live QuantLab, GitHub, demo, this OS.'],
+['Location filter','Leamington ≠ Toronto in a dropdown.','State it plainly: PR, relocate Canada-wide, on-site/remote/hybrid.'],
+['Senior-stretch trap','5–7 yr roles vs truthful 3+ yrs.','Intermediate exact-stack first; senior only ATS 8+.'],
+['Credential maze','Degrees, licensing, sponsorship paperwork.','Checklists, official sources, deadlines on a calendar — systems, not stress.'],
+['Holiday silence','Dec 24–Jan 4: inboxes sleep.','Build in public while waiting. January is the real test.']];
+$('flawGrid').innerHTML=FLAWS.map((f,i)=>`<article class="card flaw" tabindex="0" data-i="${i}"><div class="tag">Flaw 0${i+1}</div><h3>${f[0]}</h3><p class="small">${f[1]}</p></article>`).join('');
+document.querySelectorAll('.flaw').forEach(c=>{const show=()=>{const f=FLAWS[c.dataset.i];
+ $('flawDetail').innerHTML=`<div class="tag">My patch</div><h3>${f[0]}</h3><p>${f[2]}</p>`};
+ c.onclick=show;c.onkeydown=e=>{if(e.key==='Enter')show()}});
+// Seeded RNG + Monte Carlo
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function simulate(apps,rate,trials=2000){const r=rng(42);let zero=0,total=0;const hist={};
+ for(let t=0;t<trials;t++){let hits=0;for(let i=0;i<apps;i++)if(r()<rate)hits++;
+  if(hits===0)zero++;total+=hits;hist[hits]=(hist[hits]||0)+1}
+ return{mean:total/trials,pZero:zero/trials,hist}}
+$('apps').oninput=e=>$('appsV').textContent=e.target.value;
+$('rate').oninput=e=>$('rateV').textContent=e.target.value;
+$('run').onclick=()=>{const a=+$('apps').value,p=+$('rate').value/100,s=simulate(a,p);
+ $('probOut').textContent=`Expected replies ≈ ${s.mean.toFixed(1)} · P(zero replies) = ${(s.pZero*100).toFixed(1)}% · Lesson: volume × fit × warm route, not volume alone.`;
+ const c=$('chart').getContext('2d');c.clearRect(0,0,1000,260);const keys=Object.keys(s.hist).map(Number);
+ const max=Math.max(...Object.values(s.hist)),bw=900/Math.max(keys.length,1);
+ keys.forEach((k,i)=>{const h=s.hist[k]/max*210;c.fillStyle='#f59e0b';c.fillRect(50+i*bw,240-h,bw-4,h);
+  c.fillStyle='#eaf2ff';c.fillText(k,50+i*bw,255)});};
+// Menu kernel
+const MAINS=['Rajma','Chana masala','Masoor dal','Dudhi-chana dal','Veg pulao','Paneer butter masala','Dal fry','Bharela ringan','Gujarati dal','Surti locho'];
+const BREAD=['Thepla','Aloo paratha','Phulka roti','Naan','Bhakri'];
+$('menuBtn').onclick=()=>{const r=rng(Date.now()%100000);
+ $('menuOut').textContent=MAINS[Math.floor(r()*MAINS.length)]+' + '+BREAD[Math.floor(r()*BREAD.length)]+' + salad + chaas 🥘';};
+// Tests (console)
+console.assert(simulate(100,0).pZero===1,'zero rate => always zero');
+console.assert(Math.abs(simulate(200,.05).mean-10)<1.5,'mean near np');
+console.assert(FLAWS.length===6,'flaws loaded');
+</script></body></html>
